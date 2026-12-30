@@ -392,9 +392,10 @@ class _HomeScreenState extends State<HomeScreen> {
     return Container(
       decoration: const BoxDecoration(
         gradient: RadialGradient(
-          center: Alignment(-0.85, -1.0),
-          radius: 1.4,
-          colors: [Color(0xFF0A2A27), CricColors.bg],
+          center: Alignment(-0.7, -1.05),
+          radius: 1.45,
+          colors: [Color(0xFF2B1C06), Color(0xFF0E0F16), CricColors.bg],
+          stops: [0.0, 0.45, 1.0],
         ),
       ),
       child: Scaffold(
@@ -403,30 +404,37 @@ class _HomeScreenState extends State<HomeScreen> {
           title: Row(
             children: [
               Container(
-                width: 34,
-                height: 34,
+                width: 36,
+                height: 36,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(11),
                   gradient: const LinearGradient(
-                    colors: [Color(0xFF064E3B), Color(0xFF0F172A)],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [Color(0xFFFFC42E), Color(0xFFD96200)],
                   ),
-                  border: Border.all(color: CricColors.emerald.withValues(alpha: 0.6)),
+                  boxShadow: [
+                    BoxShadow(
+                      color: CricColors.saffron.withValues(alpha: 0.42),
+                      blurRadius: 12,
+                    ),
+                  ],
                 ),
                 child: const Icon(Icons.sports_cricket_rounded,
-                    color: CricColors.emeraldLight, size: 19),
+                    color: Color(0xFF1A0F00), size: 20),
               ),
               const SizedBox(width: 10),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('CRICPULSE', style: CricText.display(20, letterSpacing: 1.2)),
+                  Text('CRICPULSE', style: CricText.display(21, letterSpacing: 1.3)),
                   const Text(
-                    'LIVE STADIUM DESK',
+                    'NIGHT ARENA • LIVE',
                     style: TextStyle(
                       fontSize: 9,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 1.4,
-                      color: CricColors.emeraldLight,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: 1.5,
+                      color: CricColors.saffronBright,
                     ),
                   ),
                 ],
@@ -448,18 +456,25 @@ class _HomeScreenState extends State<HomeScreen> {
                 },
                 icon: CircleAvatar(
                   radius: 14,
-                  backgroundColor: CricColors.surface3,
+                  backgroundColor: CricColors.saffron,
                   child: Text(
                     (_user!.displayName ?? 'S').substring(0, 1).toUpperCase(),
-                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w900,
+                      color: Color(0xFF1A0F00),
+                    ),
                   ),
                 ),
               )
             else
               TextButton.icon(
                 onPressed: _ensureSignedIn,
-                icon: const Icon(Icons.login_rounded, size: 18, color: CricColors.sky),
-                label: const Text('Sign In', style: TextStyle(color: CricColors.sky, fontWeight: FontWeight.w700)),
+                icon: const Icon(Icons.login_rounded, size: 18, color: CricColors.saffronBright),
+                label: const Text(
+                  'Sign In',
+                  style: TextStyle(color: CricColors.saffronBright, fontWeight: FontWeight.w800),
+                ),
               ),
           ],
         ),
@@ -476,31 +491,19 @@ class _HomeScreenState extends State<HomeScreen> {
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(color: CricColors.gold.withValues(alpha: 0.55)),
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    child: Row(
                       children: [
-                        Text(
-                          _authError!,
-                          style: const TextStyle(fontSize: 12, color: CricColors.goldLight),
+                        const Icon(Icons.info_outline_rounded, color: CricColors.saffronBright, size: 18),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            _authError!,
+                            style: const TextStyle(fontSize: 12, color: CricColors.goldLight),
+                          ),
                         ),
-                        const SizedBox(height: 6),
-                        Row(
-                          children: [
-                            TextButton.icon(
-                              onPressed: () async {
-                                await Clipboard.setData(
-                                  const ClipboardData(text: CricPulseRepository.releaseSha1),
-                                );
-                                _toast('SHA-1 copied to clipboard');
-                              },
-                              icon: const Icon(Icons.copy_rounded, size: 15),
-                              label: const Text('Copy SHA-1'),
-                            ),
-                            TextButton(
-                              onPressed: () => setState(() => _authError = null),
-                              child: const Text('Dismiss'),
-                            ),
-                          ],
+                        TextButton(
+                          onPressed: () => setState(() => _authError = null),
+                          child: const Text('Dismiss'),
                         ),
                       ],
                     ),
@@ -1303,9 +1306,9 @@ class _EmptyHero extends StatelessWidget {
             gradient: const LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [Color(0xFF0F292E), CricColors.surface],
+              colors: [Color(0xFF2B1C08), CricColors.surface],
             ),
-            border: Border.all(color: CricColors.emerald.withValues(alpha: 0.4)),
+            border: Border.all(color: CricColors.saffronBright.withValues(alpha: 0.45)),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,

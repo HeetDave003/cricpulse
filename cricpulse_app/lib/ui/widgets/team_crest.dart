@@ -23,24 +23,24 @@ class TeamCrest extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(size * 0.28),
+        borderRadius: BorderRadius.circular(size * 0.30),
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            Color.lerp(color, Colors.white, 0.22) ?? color,
+            Color.lerp(color, Colors.white, 0.28) ?? color,
             color,
-            Color.lerp(color, Colors.black, 0.28) ?? color,
+            Color.lerp(color, const Color(0xFF050508), 0.38) ?? color,
           ],
         ),
         border: Border.all(
-          color: Colors.white.withValues(alpha: 0.34),
+          color: CricColors.saffronBright.withValues(alpha: 0.45),
           width: 1.4,
         ),
         boxShadow: [
           BoxShadow(
-            color: color.withValues(alpha: 0.45),
-            blurRadius: 16,
+            color: color.withValues(alpha: 0.52),
+            blurRadius: 18,
             offset: const Offset(0, 6),
           ),
         ],
@@ -49,9 +49,9 @@ class TeamCrest extends StatelessWidget {
       child: Text(
         label,
         style: CricText.display(
-          size * 0.34,
+          size * 0.35,
           color: fg,
-          letterSpacing: 0.8,
+          letterSpacing: 0.9,
         ),
       ),
     );
@@ -76,7 +76,7 @@ class _PulsingLiveBadgeState extends State<PulsingLiveBadge>
     super.initState();
     _ctrl = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1400),
+      duration: const Duration(milliseconds: 1200),
     )..repeat(reverse: true);
   }
 
@@ -91,9 +91,14 @@ class _PulsingLiveBadgeState extends State<PulsingLiveBadge>
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: CricColors.liveRed.withValues(alpha: 0.18),
+        gradient: LinearGradient(
+          colors: [
+            CricColors.liveRed.withValues(alpha: 0.28),
+            CricColors.saffron.withValues(alpha: 0.14),
+          ],
+        ),
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: CricColors.liveRed.withValues(alpha: 0.65)),
+        border: Border.all(color: CricColors.liveRed.withValues(alpha: 0.78)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -101,7 +106,7 @@ class _PulsingLiveBadgeState extends State<PulsingLiveBadge>
           AnimatedBuilder(
             animation: _ctrl,
             builder: (context, _) {
-              final scale = 0.82 + (_ctrl.value * 0.35);
+              final scale = 0.8 + (_ctrl.value * 0.4);
               return Container(
                 width: 8,
                 height: 8,
@@ -113,8 +118,8 @@ class _PulsingLiveBadgeState extends State<PulsingLiveBadge>
                   boxShadow: [
                     BoxShadow(
                       color: CricColors.liveRed
-                          .withValues(alpha: 0.35 + _ctrl.value * 0.45),
-                      blurRadius: 8,
+                          .withValues(alpha: 0.4 + _ctrl.value * 0.5),
+                      blurRadius: 10,
                     ),
                   ],
                 ),
@@ -125,10 +130,10 @@ class _PulsingLiveBadgeState extends State<PulsingLiveBadge>
           Text(
             widget.label,
             style: const TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 1.0,
-              color: Color(0xFFFCA5A5),
+              fontSize: 10.5,
+              fontWeight: FontWeight.w900,
+              letterSpacing: 1.1,
+              color: Color(0xFFFFD1DA),
             ),
           ),
         ],
@@ -142,7 +147,7 @@ class BallSphere extends StatelessWidget {
     super.key,
     required this.badge,
     required this.category,
-    this.size = 36,
+    this.size = 38,
   });
 
   final String badge;
@@ -152,36 +157,36 @@ class BallSphere extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final name = category.toString().split('.').last;
-    final (Color bg, Color border, Color fg) = switch (name) {
+    final (List<Color> grad, Color border, Color fg) = switch (name) {
       'four' => (
-          const Color(0xFF0C4A6E),
-          CricColors.sky,
-          const Color(0xFFE0F2FE),
+          [const Color(0xFF22D3EE), const Color(0xFF0E7490)],
+          const Color(0xFF67E8F9),
+          const Color(0xFF042029),
         ),
       'six' => (
-          const Color(0xFF78350F),
-          CricColors.gold,
-          const Color(0xFFFEF3C7),
+          [const Color(0xFFFFD54F), const Color(0xFFFF8A00)],
+          const Color(0xFFFFE082),
+          const Color(0xFF1F0F00),
         ),
       'wicket' => (
-          const Color(0xFF881337),
-          CricColors.crimson,
-          const Color(0xFFFFE4E6),
+          [const Color(0xFFFF5C77), const Color(0xFFBE123C)],
+          const Color(0xFFFFA3B5),
+          Colors.white,
         ),
       'extra' => (
-          const Color(0xFF4C1D95),
-          CricColors.violet,
-          const Color(0xFFEDE9FE),
+          [const Color(0xFFC084FC), const Color(0xFF6D28D9)],
+          const Color(0xFFE9D5FF),
+          const Color(0xFF1A0733),
         ),
       'dot' => (
-          CricColors.surface3,
-          CricColors.border,
+          [const Color(0xFF282E42), const Color(0xFF181C28)],
+          const Color(0xFF475069),
           CricColors.textMuted,
         ),
       _ => (
-          const Color(0xFF064E3B),
-          CricColors.emerald.withValues(alpha: 0.7),
-          const Color(0xFFD1FAE5),
+          [const Color(0xFF333B54), const Color(0xFF1E2436)],
+          CricColors.saffronBright.withValues(alpha: 0.45),
+          CricColors.textPrimary,
         ),
     };
 
@@ -189,14 +194,19 @@ class BallSphere extends StatelessWidget {
       constraints: BoxConstraints(minWidth: size, minHeight: size),
       padding: const EdgeInsets.symmetric(horizontal: 6),
       decoration: BoxDecoration(
-        color: bg,
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: grad,
+        ),
         borderRadius: BorderRadius.circular(999),
         border: Border.all(color: border, width: 1.4),
         boxShadow: name == 'four' || name == 'six' || name == 'wicket'
             ? [
                 BoxShadow(
-                  color: border.withValues(alpha: 0.42),
-                  blurRadius: 10,
+                  color: border.withValues(alpha: 0.45),
+                  blurRadius: 12,
+                  offset: const Offset(0, 2),
                 ),
               ]
             : null,
@@ -207,6 +217,7 @@ class BallSphere extends StatelessWidget {
         style: CricText.display(
           badge.length > 2 ? 12 : 16,
           color: fg,
+          weight: FontWeight.w900,
         ),
       ),
     );

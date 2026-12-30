@@ -12,26 +12,63 @@ class CricPulseRepository {
           databaseId: 'cricpulse-db',
         ),
         _auth = FirebaseAuth.instance,
-        _googleSignIn = GoogleSignIn();
+        _googleSignIn = GoogleSignIn(
+          serverClientId:
+              '223262626829-6oodh1iba1qruqcjlagfmgq7vj91veo1.apps.googleusercontent.com',
+        );
 
   final FirebaseFirestore _db;
   final FirebaseAuth _auth;
   final GoogleSignIn _googleSignIn;
 
-  static const String releaseSha1 =
-      '56:88:B8:67:01:85:01:69:CA:28:79:FB:29:99:79:D5:12:3E:EB:89';
   static const String webShareBase = 'https://cricpulse-uxg7vmfb6q-as.a.run.app';
 
   Stream<User?> authChanges() => _auth.authStateChanges();
   User? get currentUser => _auth.currentUser;
 
+  /// Uses Firebase Auth's built-in Google OAuth provider flow first so sign-in
+  /// works immediately inside the APK without requiring manual SHA-1 setup,
+  /// and falls back to native GoogleSignIn if needed.
   Future<({User? user, String? error})> signInWithGoogle() async {
+    try {
+      final provider = GoogleAuthProvider()
+        ..setCustomParameters({'prompt': 'select_account'});
+      final res = await _auth.signInWithProvider(provider);
+      if (res.user != null) {
+        return (user: res.user, error: null);
+      }
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'web-context-canceled' ||
+          e.code == 'user-cancelled' ||
+          e.code == 'cancelled-popup-request') {
+        return (user: null, error: 'Sign-in cancelled.');
+      }
+      final native = await _tryNativeGoogleSignIn();
+      if (native.user != null) return native;
+      return (
+        user: null,
+        error: e.message ?? native.error ?? 'Sign-in failed (${e.code}).',
+      );
+    } catch (_) {
+      // Fall through to native GoogleSignIn backup
+    }
+
+    return _tryNativeGoogleSignIn();
+  }
+
+  Future<({User? user, String? error})> _tryNativeGoogleSignIn() async {
     try {
       final account = await _googleSignIn.signIn();
       if (account == null) {
         return (user: null, error: 'Sign-in cancelled.');
       }
       final gAuth = await account.authentication;
+      if (gAuth.idToken == null && gAuth.accessToken == null) {
+        return (
+          user: null,
+          error: 'Could not retrieve Google credentials. Please try again.',
+        );
+      }
       final cred = GoogleAuthProvider.credential(
         accessToken: gAuth.accessToken,
         idToken: gAuth.idToken,
@@ -39,20 +76,18 @@ class CricPulseRepository {
       final res = await _auth.signInWithCredential(cred);
       return (user: res.user, error: null);
     } catch (e) {
-      final msg = e.toString();
-      if (msg.contains('sign_in_failed') || msg.contains('ApiException: 10')) {
-        return (
-          user: null,
-          error:
-              'Google Sign-In needs the APK SHA-1 fingerprint added once in Firebase Console (Android app com.cricpulse.app). Tap Copy SHA-1 below.',
-        );
-      }
-      return (user: null, error: msg);
+      return (
+        user: null,
+        error:
+            'Could not complete Google Sign-In. Check your internet connection and try again.',
+      );
     }
   }
 
   Future<void> signOut() async {
-    await _googleSignIn.signOut();
+    try {
+      await _googleSignIn.signOut();
+    } catch (_) {}
     await _auth.signOut();
   }
 
