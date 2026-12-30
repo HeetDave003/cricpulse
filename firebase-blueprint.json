@@ -1,0 +1,272 @@
+{
+  "entities": {
+    "Team": {
+      "title": "Team",
+      "description": "Reusable cricket team preset owned by a signed-in user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the team creator.",
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "description": "Full team name.",
+          "maxLength": 60
+        },
+        "shortName": {
+          "type": "string",
+          "description": "1 to 5 character scoreboard abbreviation.",
+          "maxLength": 5,
+          "pattern": "^[A-Z0-9]{1,5}$"
+        },
+        "color": {
+          "type": "string",
+          "description": "Hex jersey accent color.",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "homeGround": {
+          "type": "string",
+          "description": "Optional home ground name.",
+          "maxLength": 80
+        },
+        "players": {
+          "type": "array",
+          "description": "Optional squad player names (max 15, each string max 45 chars)."
+        },
+        "createdAt": {
+          "type": "number",
+          "description": "Creation epoch milliseconds (bounded to request time + 5 min)."
+        },
+        "updatedAt": {
+          "type": "number",
+          "description": "Last update epoch milliseconds (>= createdAt, bounded to request time + 5 min)."
+        }
+      },
+      "required": ["ownerId", "name", "shortName", "color", "players", "createdAt", "updatedAt"]
+    },
+    "Match": {
+      "title": "Match",
+      "description": "Live cricket match scoreboard summary readable publicly when isPublic is true and writable only by its creator.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the match creator.",
+          "maxLength": 128
+        },
+        "ownerName": {
+          "type": "string",
+          "description": "Non-email public display name of the match creator (immutable).",
+          "maxLength": 80
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Whether anyone can view the live scoreboard."
+        },
+        "title": {
+          "type": "string",
+          "description": "Match title.",
+          "maxLength": 130
+        },
+        "tournament": {
+          "type": "string",
+          "description": "Tournament or series label.",
+          "maxLength": 80
+        },
+        "venue": {
+          "type": "string",
+          "description": "Match ground or venue.",
+          "maxLength": 100
+        },
+        "format": {
+          "type": "string",
+          "description": "Match format: T20, ODI, T10, or CUSTOM.",
+          "pattern": "^(T20|ODI|T10|CUSTOM)$"
+        },
+        "oversPerInnings": {
+          "type": "number",
+          "description": "Overs scheduled per innings (1 to 50)."
+        },
+        "wicketsPerInnings": {
+          "type": "number",
+          "description": "Maximum wickets per innings (1 to 10)."
+        },
+        "status": {
+          "type": "string",
+          "description": "Current match state: UPCOMING, LIVE, INNINGS_BREAK, or COMPLETED.",
+          "pattern": "^(UPCOMING|LIVE|INNINGS_BREAK|COMPLETED)$"
+        },
+        "tossWinner": {
+          "type": "string",
+          "description": "Team key that won the toss: A or B (immutable).",
+          "pattern": "^(A|B)$"
+        },
+        "tossDecision": {
+          "type": "string",
+          "description": "Toss decision: BAT or BOWL (immutable).",
+          "pattern": "^(BAT|BOWL)$"
+        },
+        "currentInnings": {
+          "type": "number",
+          "description": "Active innings number (1 or 2)."
+        },
+        "target": {
+          "type": "number",
+          "description": "Target score for the second innings (0 during first innings)."
+        },
+        "resultText": {
+          "type": "string",
+          "description": "Live chase status or final match result summary.",
+          "maxLength": 180
+        },
+        "teamA": {
+          "type": "object",
+          "description": "Team A name, shortName, color, and validated players list."
+        },
+        "teamB": {
+          "type": "object",
+          "description": "Team B name, shortName, color, and validated players list."
+        },
+        "innings1": {
+          "type": "object",
+          "description": "First innings summary totals, manual adjustments, and active crease players."
+        },
+        "innings2": {
+          "type": "object",
+          "description": "Second innings summary totals, manual adjustments, and active crease players."
+        },
+        "createdAt": {
+          "type": "number",
+          "description": "Creation epoch milliseconds (immutable)."
+        },
+        "updatedAt": {
+          "type": "number",
+          "description": "Last score update epoch milliseconds (>= createdAt, <= request time + 5 min)."
+        }
+      },
+      "required": [
+        "ownerId",
+        "ownerName",
+        "isPublic",
+        "title",
+        "tournament",
+        "venue",
+        "format",
+        "oversPerInnings",
+        "wicketsPerInnings",
+        "status",
+        "tossWinner",
+        "tossDecision",
+        "currentInnings",
+        "target",
+        "resultText",
+        "teamA",
+        "teamB",
+        "innings1",
+        "innings2",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BallEvent": {
+      "title": "BallEvent",
+      "description": "Individual validated delivery stored under /matches/{matchId}/balls/{ballId}.",
+      "type": "object",
+      "properties": {
+        "innings": {
+          "type": "number",
+          "description": "Innings number (1 or 2)."
+        },
+        "seq": {
+          "type": "number",
+          "description": "Chronological sequence index (0 to 449)."
+        },
+        "runs": {
+          "type": "number",
+          "description": "Runs off the bat (0 to 7)."
+        },
+        "extra": {
+          "type": "string",
+          "description": "Extra type: NONE, WD, NB, B, or LB.",
+          "pattern": "^(NONE|WD|NB|B|LB)$"
+        },
+        "extraRuns": {
+          "type": "number",
+          "description": "Extra runs added (0 to 7)."
+        },
+        "isWicket": {
+          "type": "boolean",
+          "description": "Whether a wicket fell on this delivery."
+        },
+        "wicketType": {
+          "type": "string",
+          "description": "Dismissal mode.",
+          "pattern": "^(NONE|BOWLED|CAUGHT|LBW|RUN_OUT|STUMPED|HIT_WICKET|RETIRED)$"
+        },
+        "batter": {
+          "type": "string",
+          "description": "Striker name.",
+          "maxLength": 45
+        },
+        "nonStriker": {
+          "type": "string",
+          "description": "Non-striker name.",
+          "maxLength": 45
+        },
+        "bowler": {
+          "type": "string",
+          "description": "Bowler name.",
+          "maxLength": 45
+        },
+        "outPlayer": {
+          "type": "string",
+          "description": "Optional dismissed batter name.",
+          "maxLength": 45
+        },
+        "fielder": {
+          "type": "string",
+          "description": "Optional fielder or keeper name.",
+          "maxLength": 45
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional commentary note.",
+          "maxLength": 160
+        },
+        "ts": {
+          "type": "number",
+          "description": "Delivery epoch milliseconds."
+        }
+      },
+      "required": [
+        "innings",
+        "seq",
+        "runs",
+        "extra",
+        "extraRuns",
+        "isWicket",
+        "wicketType",
+        "batter",
+        "nonStriker",
+        "bowler",
+        "ts"
+      ]
+    }
+  },
+  "firestore": {
+    "/teams/{teamId}": {
+      "schema": "Team",
+      "description": "Personal reusable cricket team definitions owned by authenticated users."
+    },
+    "/matches/{matchId}": {
+      "schema": "Match",
+      "description": "Live cricket match scoreboards publicly readable when isPublic is true and editable solely by the match creator."
+    },
+    "/matches/{matchId}/balls/{ballId}": {
+      "schema": "BallEvent",
+      "description": "Per-delivery validated event log for a match, inheriting visibility and ownership from the parent match."
+    }
+  }
+}

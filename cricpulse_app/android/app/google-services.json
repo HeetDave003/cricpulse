@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "223262626829",
+    "project_id": "elegant-helix-53zd3",
+    "storage_bucket": "elegant-helix-53zd3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:223262626829:android:dd2a6eaa12dd68875bb144",
+        "android_client_info": {
+          "package_name": "com.cricpulse.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "223262626829-6oodh1iba1qruqcjlagfmgq7vj91veo1.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA0_UerFy4BBiUcq9kFE1R7hwDj23ZTW4I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "223262626829-6oodh1iba1qruqcjlagfmgq7vj91veo1.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

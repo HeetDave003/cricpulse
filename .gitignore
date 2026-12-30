@@ -1,0 +1,30 @@
+# Node / Web
+node_modules/
+dist/
+.env
+.env.*
+*.log
+
+# Signing keys & binaries — NEVER commit
+cricpulse_signing/
+*.jks
+*.keystore
+key.properties
+*.apk
+*.aab
+
+# Flutter / Android build outputs
+cricpulse_app/build/
+cricpulse_app/.dart_tool/
+cricpulse_app/.flutter-plugins-dependencies
+cricpulse_app/.idea/
+cricpulse_app/android/.gradle/
+cricpulse_app/android/local.properties
+cricpulse_app/android/captures/
+cricpulse_app/android/app/debug/
+cricpulse_app/android/app/profile/
+cricpulse_app/android/app/release/
+
+# OS / IDE
+.DS_Store
+*.iml
