@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "223262626829-gd2rkd0t0mnnifk0rg4c44i4hqn927p8.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.cricpulse.app",
+            "certificate_hash": "5688b86701850169ca2879fb299979d5123eeb89"
+          }
+        },
+        {
           "client_id": "223262626829-6oodh1iba1qruqcjlagfmgq7vj91veo1.apps.googleusercontent.com",
           "client_type": 3
         }
