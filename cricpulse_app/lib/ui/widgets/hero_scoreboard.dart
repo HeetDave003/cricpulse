@@ -50,34 +50,11 @@ class HeroScoreboardCard extends StatelessWidget {
       children: [
         Container(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(26),
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [
-                Color.lerp(c1, const Color(0xFF151722), 0.78) ?? CricColors.surface,
-                const Color(0xFF0C0D14),
-                Color.lerp(CricColors.saffron, const Color(0xFF141118), 0.85) ?? CricColors.surface,
-              ],
-            ),
-            border: Border.all(
-              color: CricColors.saffronBright.withValues(alpha: 0.36),
-              width: 1.4,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: CricColors.saffron.withValues(alpha: 0.16),
-                blurRadius: 34,
-                offset: const Offset(0, 12),
-              ),
-              BoxShadow(
-                color: c1.withValues(alpha: 0.22),
-                blurRadius: 26,
-                offset: const Offset(-10, 8),
-              ),
-            ],
-          ),
-          clipBehavior: Clip.antiAlias,
+ color: CricColors.surface,
+ borderRadius: BorderRadius.circular(20),
+ border: Border.all(color: CricColors.borderNeutral),
+ ),
+ clipBehavior: Clip.antiAlias,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -87,10 +64,7 @@ class HeroScoreboardCard extends StatelessWidget {
                 child: Row(
                   children: [
                     Expanded(child: Container(color: c1)),
-                    Container(
-                      width: 64,
-                      decoration: const BoxDecoration(gradient: CricColors.goldGradient),
-                    ),
+                    
                     Expanded(child: Container(color: c2)),
                   ],
                 ),
@@ -124,7 +98,7 @@ class HeroScoreboardCard extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 10.5,
                                 fontWeight: FontWeight.w900,
-                                letterSpacing: 1.0,
+                                letterSpacing: 0,
                                 color: match.status == MatchStatus.completed
                                     ? const Color(0xFF1A0F00)
                                     : CricColors.saffronBright,
@@ -134,14 +108,11 @@ class HeroScoreboardCard extends StatelessWidget {
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
-                            match.tournament.toUpperCase(),
+                            match.tournament,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: 0.7,
-                              color: CricColors.saffronBright,
+                              fontSize: 13, fontWeight: FontWeight.w600, color: CricColors.textMuted,
                             ),
                           ),
                         ),
@@ -201,23 +172,16 @@ class HeroScoreboardCard extends StatelessWidget {
                     // Glass KPI Bar
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 11),
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: [
-                            Colors.white.withValues(alpha: 0.05),
-                            CricColors.saffron.withValues(alpha: 0.06),
-                          ],
-                        ),
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: Colors.white.withValues(alpha: 0.09)),
-                      ),
-                      child: Row(
+                      decoration: const BoxDecoration(
+ border: Border.symmetric(horizontal: BorderSide(color: CricColors.borderNeutral)),
+ ),
+ child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
                           _MetricTile(label: 'CRR', value: activeInn.crr.toStringAsFixed(2)),
                           if (match.currentInnings == 2) ...[
                             _MetricTile(
-                              label: 'TARGET',
+                              label: 'Target',
                               value: '$target',
                               valueColor: CricColors.saffronBright,
                             ),
@@ -234,14 +198,14 @@ class HeroScoreboardCard extends StatelessWidget {
                             ),
                           ] else ...[
                             _MetricTile(
-                              label: 'PROJ',
+                              label: 'Projected',
                               value: inn1.projectedScore > 0 ? '${inn1.projectedScore}' : '—',
                               valueColor: CricColors.saffronBright,
                             ),
-                            _MetricTile(label: 'EXTRAS', value: '${activeInn.totalExtras}'),
+                            _MetricTile(label: 'Extras', value: '${activeInn.totalExtras}'),
                           ],
                           _MetricTile(
-                            label: 'PARTNER',
+                            label: 'Partnership',
                             value: '${activeInn.partnershipRuns}(${activeInn.partnershipBalls})',
                           ),
                         ],
@@ -254,16 +218,10 @@ class HeroScoreboardCard extends StatelessWidget {
                       width: double.infinity,
                       padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 10),
                       decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: [
-                            CricColors.saffron.withValues(alpha: 0.22),
-                            CricColors.saffron.withValues(alpha: 0.08),
-                          ],
-                        ),
-                        borderRadius: BorderRadius.circular(13),
-                        border: Border.all(color: CricColors.saffronBright.withValues(alpha: 0.48)),
-                      ),
-                      child: Row(
+ color: CricColors.surface2,
+ borderRadius: BorderRadius.circular(12),
+ ),
+ child: Row(
                         children: [
                           const Icon(Icons.bolt_rounded, size: 17, color: CricColors.saffronBright),
                           const SizedBox(width: 6),
@@ -291,11 +249,11 @@ class HeroScoreboardCard extends StatelessWidget {
                           style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: CricColors.textMuted),
                         ),
                         const Text(
-                          'WIN METER',
+                          'Win chance',
                           style: TextStyle(
-                            fontSize: 9.5,
+                            fontSize: 11.5,
                             fontWeight: FontWeight.w900,
-                            letterSpacing: 1.2,
+                            letterSpacing: 0,
                             color: CricColors.saffronBright,
                           ),
                         ),
@@ -338,7 +296,7 @@ class HeroScoreboardCard extends StatelessWidget {
                       children: [
                         Expanded(
                           child: _CreaseChip(
-                            role: 'STRIKER *',
+                            role: 'Striker *',
                             icon: Icons.sports_cricket_rounded,
                             name: activeData.striker.isEmpty ? '—' : activeData.striker,
                             stat: activeInn.strikerStat != null
@@ -350,7 +308,7 @@ class HeroScoreboardCard extends StatelessWidget {
                         const SizedBox(width: 8),
                         Expanded(
                           child: _CreaseChip(
-                            role: 'NON-STRIKER',
+                            role: 'Non-striker',
                             icon: Icons.person_outline_rounded,
                             name: activeData.nonStriker.isEmpty ? '—' : activeData.nonStriker,
                             stat: activeInn.nonStrikerStat != null
@@ -361,7 +319,7 @@ class HeroScoreboardCard extends StatelessWidget {
                         const SizedBox(width: 8),
                         Expanded(
                           child: _CreaseChip(
-                            role: 'BOWLER',
+                            role: 'Bowler',
                             icon: Icons.sports_baseball_rounded,
                             name: activeData.bowler.isEmpty ? '—' : activeData.bowler,
                             stat: activeInn.bowlerStat != null
@@ -376,11 +334,11 @@ class HeroScoreboardCard extends StatelessWidget {
                     Row(
                       children: [
                         const Text(
-                          'THIS OVER',
+                          'This over',
                           style: TextStyle(
                             fontSize: 10.5,
                             fontWeight: FontWeight.w900,
-                            letterSpacing: 1.1,
+                            letterSpacing: 0,
                             color: CricColors.saffronBright,
                           ),
                         ),
@@ -549,7 +507,7 @@ class _TeamScoreRow extends StatelessWidget {
             Text(
               runs,
               style: CricText.display(
-                dimmed ? 28 : 46,
+                dimmed ? 28 : 56,
                 color: dimmed ? CricColors.textMuted : CricColors.textPrimary,
               ),
             ),
@@ -557,8 +515,7 @@ class _TeamScoreRow extends StatelessWidget {
               Text(
                 wickets,
                 style: CricText.display(
-                  dimmed ? 22 : 30,
-                  color: CricColors.saffronBright,
+                  dimmed ? 22 : 36, color: dimmed ? CricColors.textMuted : CricColors.textPrimary,
                 ),
               ),
           ],
@@ -586,9 +543,9 @@ class _MetricTile extends StatelessWidget {
         Text(
           label,
           style: const TextStyle(
-            fontSize: 9.5,
+            fontSize: 11.5,
             fontWeight: FontWeight.w800,
-            letterSpacing: 1.0,
+            letterSpacing: 0,
             color: CricColors.textMuted,
           ),
         ),
@@ -619,25 +576,10 @@ class _CreaseChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 9),
       decoration: BoxDecoration(
-        gradient: highlight
-            ? LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  CricColors.saffron.withValues(alpha: 0.2),
-                  CricColors.surface,
-                ],
-              )
-            : null,
-        color: highlight ? null : CricColors.surface.withValues(alpha: 0.9),
-        borderRadius: BorderRadius.circular(13),
-        border: Border.all(
-          color: highlight
-              ? CricColors.saffronBright.withValues(alpha: 0.72)
-              : CricColors.borderNeutral,
-        ),
-      ),
-      child: Column(
+        color: highlight ? CricColors.surface3 : CricColors.surface2,
+ borderRadius: BorderRadius.circular(12),
+ ),
+ child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
@@ -654,9 +596,9 @@ class _CreaseChip extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 8.8,
+                    fontSize: 11,
                     fontWeight: FontWeight.w800,
-                    letterSpacing: 0.5,
+                    letterSpacing: 0,
                     color: highlight ? CricColors.saffronBright : CricColors.textMuted,
                   ),
                 ),

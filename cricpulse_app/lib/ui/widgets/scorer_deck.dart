@@ -406,7 +406,7 @@ class _KeyBtn extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(15),
         child: Ink(
-          height: 60,
+          height: 64,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(15),
             gradient: gradient != null
@@ -418,21 +418,13 @@ class _KeyBtn extends StatelessWidget {
                 : const LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [Color(0xFF23283A), Color(0xFF161924)],
+                    colors: [Color(0xFF1A243C), Color(0xFF1A243C)],
                   ),
             border: Border.all(
               color: border ?? Colors.white.withValues(alpha: 0.14),
               width: border != null ? 1.5 : 1,
             ),
-            boxShadow: border != null
-                ? [
-                    BoxShadow(
-                      color: border!.withValues(alpha: 0.25),
-                      blurRadius: 12,
-                      offset: const Offset(0, 4),
-                    ),
-                  ]
-                : null,
+            
           ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,

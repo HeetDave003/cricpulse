@@ -3,45 +3,45 @@ import 'package:flutter/material.dart';
 /// Obsidian & Electric Saffron Gold — Championship Night Broadcast Palette
 class CricColors {
   // Deep obsidian arena surfaces
-  static const Color bg = Color(0xFF08090D);
-  static const Color bgTop = Color(0xFF141118);
-  static const Color surface = Color(0xFF11131B);
-  static const Color surface2 = Color(0xFF181C28);
-  static const Color surface3 = Color(0xFF23283A);
-  static const Color border = Color(0x2EFFB800); // crisp soft saffron rim
-  static const Color borderNeutral = Color(0x2EFFFFFF);
-  static const Color borderStrong = Color(0x52FFB800);
+  static const Color bg = Color(0xFF0A101F);
+  static const Color bgTop = Color(0xFF0F172A);
+  static const Color surface = Color(0xFF121A2E);
+  static const Color surface2 = Color(0xFF1A243C);
+  static const Color surface3 = Color(0xFF243050);
+  static const Color border = Color(0x1FFFFFFF); // crisp soft saffron rim
+  static const Color borderNeutral = Color(0x1FFFFFFF);
+  static const Color borderStrong = Color(0x3DFFFFFF);
 
   // Typography colors
-  static const Color textPrimary = Color(0xFFFFFDF7);
-  static const Color textMuted = Color(0xFFA6ACBE);
+  static const Color textPrimary = Color(0xFFF5F7FF);
+  static const Color textMuted = Color(0xFF9AA6C3);
 
   // Primary Electric Saffron Gold accents
-  static const Color emerald = Color(0xFFFF9500); // mapped primary brand accent
-  static const Color emeraldLight = Color(0xFFFFCA28); // bright gold highlight
-  static const Color saffron = Color(0xFFFF8A00);
-  static const Color saffronBright = Color(0xFFFFC42E);
-  static const Color amberDeep = Color(0xFFD96200);
+  static const Color emerald = Color(0xFFFFC233); // mapped primary brand accent
+  static const Color emeraldLight = Color(0xFFFFD670); // bright gold highlight
+  static const Color saffron = Color(0xFFFFC233);
+  static const Color saffronBright = Color(0xFFFFCF4D);
+  static const Color amberDeep = Color(0xFFE0A100);
 
   // Broadcast semantic accents
-  static const Color sky = Color(0xFF22D3EE); // Electric Turquoise (FOUR)
+  static const Color sky = Color(0xFF5CC8FF); // Electric Turquoise (FOUR)
   static const Color skyDeep = Color(0xFF0891B2);
-  static const Color gold = Color(0xFFFFB800); // Blazing Gold (SIX)
+  static const Color gold = Color(0xFFFFC233); // Blazing Gold (SIX)
   static const Color goldLight = Color(0xFFFFE082);
-  static const Color crimson = Color(0xFFFF3B5C); // Fiery Scarlet (WICKET)
-  static const Color liveRed = Color(0xFFFF2E4D);
+  static const Color crimson = Color(0xFFFF5468); // Fiery Scarlet (WICKET)
+  static const Color liveRed = Color(0xFFFF4058);
   static const Color violet = Color(0xFFC084FC); // Royal Amethyst (EXTRAS)
 
   static const LinearGradient goldGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFFFFC42E), Color(0xFFFF8A00)],
+    colors: [Color(0xFFFFC233), Color(0xFFFFC233)],
   );
 
   static const LinearGradient arenaBackground = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [Color(0xFF1A1208), Color(0xFF0B0C12), Color(0xFF07080C)],
+    colors: [Color(0xFF0F172A), Color(0xFF0A101F), Color(0xFF0A101F)],
   );
 
   static const List<({String name, String hex})> teamPresets = [
@@ -66,7 +66,7 @@ class CricColors {
   }
 
   static Color contrastOn(Color bg) {
-    return bg.computeLuminance() > 0.42 ? const Color(0xFF0B0C12) : Colors.white;
+    return bg.computeLuminance() > 0.42 ? const Color(0xFF0A101F) : Colors.white;
   }
 }
 
@@ -129,7 +129,7 @@ ThemeData buildCricPulseTheme() {
       foregroundColor: CricColors.textPrimary,
     ),
     navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: const Color(0xF50D0F16),
+      backgroundColor: const Color(0xFF0D1426),
       indicatorColor: CricColors.saffron.withValues(alpha: 0.22),
       surfaceTintColor: Colors.transparent,
       labelTextStyle: WidgetStateProperty.resolveWith((states) {

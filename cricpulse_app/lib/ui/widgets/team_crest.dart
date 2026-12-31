@@ -179,7 +179,7 @@ class BallSphere extends StatelessWidget {
           const Color(0xFF1A0733),
         ),
       'dot' => (
-          [const Color(0xFF282E42), const Color(0xFF181C28)],
+          [const Color(0xFF282E42), const Color(0xFF1A243C)],
           const Color(0xFF475069),
           CricColors.textMuted,
         ),

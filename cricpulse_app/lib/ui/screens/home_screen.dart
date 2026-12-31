@@ -394,7 +394,7 @@ class _HomeScreenState extends State<HomeScreen> {
         gradient: RadialGradient(
           center: Alignment(-0.7, -1.05),
           radius: 1.45,
-          colors: [Color(0xFF2B1C06), Color(0xFF0E0F16), CricColors.bg],
+          colors: [Color(0xFF17213B), Color(0xFF0C1324), CricColors.bg],
           stops: [0.0, 0.45, 1.0],
         ),
       ),
@@ -411,37 +411,17 @@ class _HomeScreenState extends State<HomeScreen> {
                   gradient: const LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
-                    colors: [Color(0xFFFFC42E), Color(0xFFD96200)],
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: CricColors.saffron.withValues(alpha: 0.42),
-                      blurRadius: 12,
-                    ),
-                  ],
+                    colors: [CricColors.saffron, CricColors.saffron],
+ ),
                 ),
                 child: const Icon(Icons.sports_cricket_rounded,
                     color: Color(0xFF1A0F00), size: 20),
               ),
               const SizedBox(width: 10),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('CRICPULSE', style: CricText.display(21, letterSpacing: 1.3)),
-                  const Text(
-                    'NIGHT ARENA • LIVE',
-                    style: TextStyle(
-                      fontSize: 9,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 1.5,
-                      color: CricColors.saffronBright,
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-          actions: [
+              Text('CricPulse', style: CricText.display(22, letterSpacing: 0.2)),
+ ],
+ ),
+ actions: [
             if (liveCount > 0)
               Padding(
                 padding: const EdgeInsets.only(right: 6),
@@ -526,7 +506,7 @@ class _HomeScreenState extends State<HomeScreen> {
         floatingActionButton: (_navIndex == 0 || _navIndex == 3)
             ? FloatingActionButton.extended(
                 backgroundColor: CricColors.emerald,
-                foregroundColor: const Color(0xFF022C22),
+                foregroundColor: const Color(0xFF1A0F00),
                 onPressed: _busy ? null : () => _handleCreateMatch(),
                 icon: const Icon(Icons.add_rounded),
                 label: const Text('New Match', style: TextStyle(fontWeight: FontWeight.w800)),
@@ -534,7 +514,7 @@ class _HomeScreenState extends State<HomeScreen> {
             : (_navIndex == 2
                 ? FloatingActionButton.extended(
                     backgroundColor: CricColors.emerald,
-                    foregroundColor: const Color(0xFF022C22),
+                    foregroundColor: const Color(0xFF1A0F00),
                     onPressed: () => _handleSaveTeam(),
                     icon: const Icon(Icons.group_add_rounded),
                     label: const Text('Add Team', style: TextStyle(fontWeight: FontWeight.w800)),
@@ -974,7 +954,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             : 'Extras',
                 style: TextStyle(
                   fontWeight: FontWeight.w700,
-                  color: selected ? const Color(0xFF022C22) : CricColors.textPrimary,
+                  color: selected ? const Color(0xFF1A0F00) : CricColors.textPrimary,
                 ),
               ),
               onSelected: (_) => setState(() => _commFilter = f),
@@ -1015,7 +995,7 @@ class _HomeScreenState extends State<HomeScreen> {
               FilledButton.icon(
                 style: FilledButton.styleFrom(
                   backgroundColor: CricColors.emerald,
-                  foregroundColor: const Color(0xFF022C22),
+                  foregroundColor: const Color(0xFF1A0F00),
                 ),
                 onPressed: _ensureSignedIn,
                 icon: const Icon(Icons.login_rounded),
@@ -1237,7 +1217,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           child: FilledButton(
                             style: FilledButton.styleFrom(
                               backgroundColor: isCur ? CricColors.surface3 : CricColors.emerald,
-                              foregroundColor: isCur ? CricColors.textPrimary : const Color(0xFF022C22),
+                              foregroundColor: isCur ? CricColors.textPrimary : const Color(0xFF1A0F00),
                             ),
                             onPressed: () {
                               setState(() {
@@ -1332,7 +1312,7 @@ class _EmptyHero extends StatelessWidget {
                 child: FilledButton.icon(
                   style: FilledButton.styleFrom(
                     backgroundColor: CricColors.emerald,
-                    foregroundColor: const Color(0xFF022C22),
+                    foregroundColor: const Color(0xFF1A0F00),
                     minimumSize: const Size.fromHeight(50),
                   ),
                   onPressed: busy ? null : onNewMatch,
