@@ -82,50 +82,47 @@ service cloud.firestore {
     }
 
     function isValidShortName(code) {
-      return code is string && code.size() >= 1 && code.size() <= 5 && code.matches('^[A-Z0-9]{1,5}$');
+      return code is string && code.size() <= 5 && code.matches('^[A-Z0-9]{1,5}$');
     }
 
     function isValidHexColor(hex) {
       return hex is string && hex.size() == 7 && hex.matches('^#[0-9a-fA-F]{6}$');
     }
 
-    function isValidPlayerEntry(players, idx) {
-      return players.size() <= idx || (players[idx] is string && players[idx].size() >= 1 && players[idx].size() <= 45);
+    // Validates 1..15 player names using U+001F as a delimiter:
+    // - joined.size() <= 1364 caps UTF-16 length (15 * 45 * 2 + 14) before regex/split
+    // - split().size() == players.size() guarantees no element contains U+001F
+    // - regex guarantees every element is 1..45 Unicode code points
+    // - concatenating the padded list and checking `is string` rejects int/float/bool/null
+    //   (which list.join() otherwise coerces to strings)
+    function isValidNonEmptyPlayers(players, joined) {
+      let p = players.concat(['','','','','','','','','','','','','','','']);
+      return joined.size() <= 1364
+        && joined.split('\u001f').size() == players.size()
+        && joined.matches('^[^\x1f]{1,45}(\x1f[^\x1f]{1,45})*$')
+        && p[0] + p[1] + p[2] + p[3] + p[4] + p[5] + p[6] + p[7]
+           + p[8] + p[9] + p[10] + p[11] + p[12] + p[13] + p[14] is string;
     }
 
     function isValidPlayersList(players) {
       return players is list
         && players.size() <= 15
-        && isValidPlayerEntry(players, 0)
-        && isValidPlayerEntry(players, 1)
-        && isValidPlayerEntry(players, 2)
-        && isValidPlayerEntry(players, 3)
-        && isValidPlayerEntry(players, 4)
-        && isValidPlayerEntry(players, 5)
-        && isValidPlayerEntry(players, 6)
-        && isValidPlayerEntry(players, 7)
-        && isValidPlayerEntry(players, 8)
-        && isValidPlayerEntry(players, 9)
-        && isValidPlayerEntry(players, 10)
-        && isValidPlayerEntry(players, 11)
-        && isValidPlayerEntry(players, 12)
-        && isValidPlayerEntry(players, 13)
-        && isValidPlayerEntry(players, 14);
+        && (players.size() == 0 || isValidNonEmptyPlayers(players, players.join('\u001f')));
     }
 
     function isValidTeamInfo(info) {
+      let meta = info.name + '\u001f' + info.shortName + '\u001f' + info.color;
       return info is map
-        && info.keys().hasAll(['name', 'shortName', 'color', 'players'])
-        && info.keys().hasOnly(['name', 'shortName', 'color', 'players'])
-        && info.name is string && info.name.size() >= 1 && info.name.size() <= 60
-        && isValidShortName(info.shortName)
-        && isValidHexColor(info.color)
+        && info.keys().toSet() == ['name', 'shortName', 'color', 'players'].toSet()
+        && meta.size() <= 134
+        && meta.matches('^[^\x1f]{1,60}\x1f[A-Z0-9]{1,5}\x1f#[0-9a-fA-F]{6}$')
         && isValidPlayersList(info.players);
     }
 
     function isValidInnings(inn) {
+      let playersStr = inn.striker + '\u001f' + inn.nonStriker + '\u001f' + inn.bowler;
       return inn is map
-        && inn.keys().hasAll([
+        && inn.keys().toSet() == [
           'battingTeam',
           'bowlingTeam',
           'runs',
@@ -137,32 +134,14 @@ service cloud.firestore {
           'striker',
           'nonStriker',
           'bowler'
-        ])
-        && inn.keys().hasOnly([
-          'battingTeam',
-          'bowlingTeam',
-          'runs',
-          'wickets',
-          'legalBalls',
-          'manualRuns',
-          'manualWickets',
-          'manualLegalBalls',
-          'striker',
-          'nonStriker',
-          'bowler'
-        ])
-        && inn.battingTeam in ['A', 'B']
-        && inn.bowlingTeam in ['A', 'B']
-        && inn.battingTeam != inn.bowlingTeam
-        && inn.runs is int && inn.runs >= 0 && inn.runs <= 999
-        && inn.wickets is int && inn.wickets >= 0 && inn.wickets <= 10
-        && inn.legalBalls is int && inn.legalBalls >= 0 && inn.legalBalls <= 350
-        && inn.manualRuns is int && inn.manualRuns >= -500 && inn.manualRuns <= 500
-        && inn.manualWickets is int && inn.manualWickets >= -10 && inn.manualWickets <= 10
-        && inn.manualLegalBalls is int && inn.manualLegalBalls >= -350 && inn.manualLegalBalls <= 350
-        && inn.striker is string && inn.striker.size() <= 45
-        && inn.nonStriker is string && inn.nonStriker.size() <= 45
-        && inn.bowler is string && inn.bowler.size() <= 45;
+        ].toSet()
+        && inn.battingTeam + '_' + inn.bowlingTeam in ['A_B', 'B_A']
+        && inn.runs + inn.wickets + inn.legalBalls + inn.manualRuns + inn.manualWickets + inn.manualLegalBalls is int
+        && (string(inn.runs) + ',' + string(inn.wickets) + ',' + string(inn.legalBalls) + ','
+            + string(inn.manualRuns) + ',' + string(inn.manualWickets) + ',' + string(inn.manualLegalBalls))
+          .matches('^[0-9]{1,3},(10|[0-9]),([12]?[0-9]{1,2}|3[0-4][0-9]|350),-?([1-4]?[0-9]{1,2}|500),-?(10|[0-9]),-?([12]?[0-9]{1,2}|3[0-4][0-9]|350)$')
+        && playersStr.size() <= 272
+        && playersStr.matches('^[^\x1f]{0,45}\x1f[^\x1f]{0,45}\x1f[^\x1f]{0,45}$');
     }
 
     function isValidBallId(ballId, data) {
@@ -202,7 +181,7 @@ service cloud.firestore {
           'note',
           'ts'
         ])
-        && data.innings in [1, 2]
+        && data.innings is int && data.innings in [1, 2]
         && data.seq is int && data.seq >= 0 && data.seq <= 449
         && data.runs is int && data.runs >= 0 && data.runs <= 7
         && data.extra in ['NONE', 'WD', 'NB', 'B', 'LB']
@@ -253,9 +232,10 @@ service cloud.firestore {
         && isValidHexColor(data.color)
         && (!('homeGround' in data) || (data.homeGround is string && data.homeGround.size() <= 80))
         && isValidPlayersList(data.players)
-        && isReasonableTimestamp(data.createdAt)
-        && isReasonableTimestamp(data.updatedAt)
-        && data.updatedAt >= data.createdAt;
+        && data.createdAt is int && data.updatedAt is int
+        && data.createdAt >= 1700000000000
+        && data.updatedAt >= data.createdAt
+        && data.updatedAt <= request.time.toMillis() + 60000;
     }
 
     function isSafeOwnerName(name) {
@@ -267,7 +247,8 @@ service cloud.firestore {
     }
 
     function isValidMatch(data) {
-      return data.keys().hasAll([
+      let meta = data.title + '\u001f' + data.tournament + '\u001f' + data.venue + '\u001f' + data.resultText;
+      return data.keys().toSet() == [
           'ownerId',
           'ownerName',
           'isPublic',
@@ -289,58 +270,43 @@ service cloud.firestore {
           'innings2',
           'createdAt',
           'updatedAt'
-        ])
-        && data.keys().hasOnly([
-          'ownerId',
-          'ownerName',
-          'isPublic',
-          'title',
-          'tournament',
-          'venue',
-          'format',
-          'oversPerInnings',
-          'wicketsPerInnings',
-          'status',
-          'tossWinner',
-          'tossDecision',
-          'currentInnings',
-          'target',
-          'resultText',
-          'teamA',
-          'teamB',
-          'innings1',
-          'innings2',
-          'createdAt',
-          'updatedAt'
-        ])
+        ].toSet()
         && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
         && isSafeOwnerName(data.ownerName)
         && data.isPublic is bool
-        && data.title is string && data.title.size() >= 1 && data.title.size() <= 130
-        && data.tournament is string && data.tournament.size() <= 80
-        && data.venue is string && data.venue.size() <= 100
+        && meta.size() <= 983
+        && meta.matches('^[^\x1f]{1,130}\x1f[^\x1f]{0,80}\x1f[^\x1f]{0,100}\x1f[^\x1f]{0,180}$')
         && data.format in ['T20', 'ODI', 'T10', 'CUSTOM']
-        && data.oversPerInnings is int && data.oversPerInnings >= 1 && data.oversPerInnings <= 50
-        && data.wicketsPerInnings is int && data.wicketsPerInnings >= 1 && data.wicketsPerInnings <= 10
         && data.status in ['UPCOMING', 'LIVE', 'INNINGS_BREAK', 'COMPLETED']
-        && data.tossWinner in ['A', 'B']
-        && data.tossDecision in ['BAT', 'BOWL']
-        && data.currentInnings in [1, 2]
-        && data.target is int && data.target >= 0 && data.target <= 1000
-        && (data.currentInnings == 1 || data.target >= 1)
-        && data.resultText is string && data.resultText.size() <= 180
+        && data.oversPerInnings + data.wicketsPerInnings + data.currentInnings + data.target is int
+        && (string(data.oversPerInnings) + ',' + string(data.wicketsPerInnings) + ','
+            + string(data.currentInnings) + ',' + string(data.target))
+          .matches('^([1-9]|[1-4][0-9]|50),(10|[1-9]),(1,([0-9]{1,3}|1000)|2,([1-9][0-9]{0,2}|1000))$')
         && isValidTeamInfo(data.teamA)
         && isValidTeamInfo(data.teamB)
         && isValidInnings(data.innings1)
         && isValidInnings(data.innings2)
         && data.innings1.battingTeam != data.innings2.battingTeam
-        && (
-          (data.tossDecision == 'BAT' && data.innings1.battingTeam == data.tossWinner)
-          || (data.tossDecision == 'BOWL' && data.innings1.battingTeam != data.tossWinner)
-        )
-        && isReasonableTimestamp(data.createdAt)
-        && isReasonableTimestamp(data.updatedAt)
-        && data.updatedAt >= data.createdAt;
+        && data.tossWinner + '_' + data.tossDecision + '_' + data.innings1.battingTeam
+          in ['A_BAT_A', 'A_BOWL_B', 'B_BAT_B', 'B_BOWL_A']
+        && data.createdAt is int && data.updatedAt is int
+        && data.createdAt >= 1700000000000
+        && data.updatedAt >= data.createdAt
+        && data.updatedAt <= request.time.toMillis() + 60000;
+    }
+
+    function canReadMatch(matchDoc) {
+      return matchDoc != null && (matchDoc.data.isPublic == true || isDocOwner(matchDoc.data));
+    }
+
+    function canCreateBall(matchDoc, ballData) {
+      return matchDoc != null
+        && isDocOwner(matchDoc.data)
+        && ballData.innings <= matchDoc.data.currentInnings;
+    }
+
+    function isMatchDocOwner(matchDoc) {
+      return matchDoc != null && isDocOwner(matchDoc.data);
     }
 
     match /teams/{teamId} {
@@ -350,8 +316,8 @@ service cloud.firestore {
         && isValidTeam(request.resource.data);
       allow update: if isDocOwner(resource.data)
         && areImmutableFieldsUnchanged(['ownerId', 'createdAt'])
-        && request.resource.data.updatedAt >= resource.data.updatedAt
-        && isValidTeam(request.resource.data);
+        && isValidTeam(request.resource.data)
+        && request.resource.data.updatedAt >= resource.data.updatedAt;
       allow delete: if isDocOwner(resource.data);
     }
 
@@ -362,26 +328,19 @@ service cloud.firestore {
         && isValidMatch(request.resource.data);
       allow update: if isDocOwner(resource.data)
         && areImmutableFieldsUnchanged(['ownerId', 'createdAt', 'ownerName', 'tossWinner', 'tossDecision'])
-        && request.resource.data.updatedAt >= resource.data.updatedAt
-        && isValidMatch(request.resource.data);
+        && isValidMatch(request.resource.data)
+        && request.resource.data.updatedAt >= resource.data.updatedAt;
       allow delete: if isDocOwner(resource.data);
 
       match /balls/{ballId} {
-        allow get, list: if exists(/databases/$(database)/documents/matches/$(matchId))
-          && (
-            get(/databases/$(database)/documents/matches/$(matchId)).data.isPublic == true
-            || isDocOwner(get(/databases/$(database)/documents/matches/$(matchId)).data)
-          );
+        allow get, list: if canReadMatch(get(/databases/$(database)/documents/matches/$(matchId)));
         allow create: if isAuthenticated()
-          && isValidBallId(ballId, request.resource.data)
           && isValidBall(request.resource.data)
-          && existsAfter(/databases/$(database)/documents/matches/$(matchId))
-          && isDocOwner(getAfter(/databases/$(database)/documents/matches/$(matchId)).data)
-          && request.resource.data.innings <= getAfter(/databases/$(database)/documents/matches/$(matchId)).data.currentInnings;
+          && isValidBallId(ballId, request.resource.data)
+          && canCreateBall(getAfter(/databases/$(database)/documents/matches/$(matchId)), request.resource.data);
         allow update: if false;
         allow delete: if isAuthenticated()
-          && exists(/databases/$(database)/documents/matches/$(matchId))
-          && isDocOwner(get(/databases/$(database)/documents/matches/$(matchId)).data);
+          && isMatchDocOwner(get(/databases/$(database)/documents/matches/$(matchId)));
       }
     }
 
