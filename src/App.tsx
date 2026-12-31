@@ -764,7 +764,7 @@ export function App() {
                     {m.status === 'LIVE' ? (
                       <span style={{ color: '#f87171' }}>● LIVE</span>
                     ) : m.status === 'INNINGS_BREAK' ? (
-                      <span style={{ color: '#fbbf24' }}>BREAK</span>
+                      <span style={{ color: 'var(--gold)' }}>BREAK</span>
                     ) : (
                       <span>FINAL</span>
                     )}

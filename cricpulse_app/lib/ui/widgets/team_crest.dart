@@ -28,19 +28,19 @@ class TeamCrest extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            Color.lerp(color, Colors.white, 0.28) ?? color,
+            Color.lerp(color, Colors.white, 0.25) ?? color,
             color,
-            Color.lerp(color, const Color(0xFF050508), 0.38) ?? color,
+            Color.lerp(color, const Color(0xFF050608), 0.42) ?? color,
           ],
         ),
         border: Border.all(
-          color: CricColors.saffronBright.withValues(alpha: 0.45),
-          width: 1.4,
+          color: Colors.white.withValues(alpha: 0.22),
+          width: 1.3,
         ),
         boxShadow: [
           BoxShadow(
-            color: color.withValues(alpha: 0.52),
-            blurRadius: 18,
+            color: color.withValues(alpha: 0.44),
+            blurRadius: 16,
             offset: const Offset(0, 6),
           ),
         ],
@@ -91,14 +91,9 @@ class _PulsingLiveBadgeState extends State<PulsingLiveBadge>
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            CricColors.liveRed.withValues(alpha: 0.28),
-            CricColors.saffron.withValues(alpha: 0.14),
-          ],
-        ),
+        color: CricColors.liveRed.withValues(alpha: 0.16),
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: CricColors.liveRed.withValues(alpha: 0.78)),
+        border: Border.all(color: CricColors.liveRed.withValues(alpha: 0.72)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -133,7 +128,7 @@ class _PulsingLiveBadgeState extends State<PulsingLiveBadge>
               fontSize: 10.5,
               fontWeight: FontWeight.w900,
               letterSpacing: 1.1,
-              color: Color(0xFFFFD1DA),
+              color: Color(0xFFFFCFD6),
             ),
           ),
         ],
@@ -159,33 +154,33 @@ class BallSphere extends StatelessWidget {
     final name = category.toString().split('.').last;
     final (List<Color> grad, Color border, Color fg) = switch (name) {
       'four' => (
-          [const Color(0xFF22D3EE), const Color(0xFF0E7490)],
-          const Color(0xFF67E8F9),
-          const Color(0xFF042029),
+          [const Color(0xFF00D4FF), const Color(0xFF0284C7)],
+          const Color(0xFF7CE8FF),
+          const Color(0xFF031922),
         ),
       'six' => (
-          [const Color(0xFFFFD54F), const Color(0xFFFF8A00)],
-          const Color(0xFFFFE082),
-          const Color(0xFF1F0F00),
+          [const Color(0xFFB4FF39), const Color(0xFF00C853)],
+          const Color(0xFFE0FF99),
+          CricColors.onPrimary,
         ),
       'wicket' => (
-          [const Color(0xFFFF5C77), const Color(0xFFBE123C)],
-          const Color(0xFFFFA3B5),
+          [const Color(0xFFFF4D63), const Color(0xFFB91C2E)],
+          const Color(0xFFFFA1AD),
           Colors.white,
         ),
       'extra' => (
-          [const Color(0xFFC084FC), const Color(0xFF6D28D9)],
-          const Color(0xFFE9D5FF),
-          const Color(0xFF1A0733),
+          [const Color(0xFFB06EFF), const Color(0xFF6D28D9)],
+          const Color(0xFFDEC2FF),
+          const Color(0xFF190633),
         ),
       'dot' => (
-          [const Color(0xFF282E42), const Color(0xFF1A243C)],
-          const Color(0xFF475069),
+          [const Color(0xFF2A2F38), const Color(0xFF1A1D22)],
+          const Color(0xFF47505E),
           CricColors.textMuted,
         ),
       _ => (
-          [const Color(0xFF333B54), const Color(0xFF1E2436)],
-          CricColors.saffronBright.withValues(alpha: 0.45),
+          [const Color(0xFF2F3540), const Color(0xFF1D2128)],
+          CricColors.emerald.withValues(alpha: 0.45),
           CricColors.textPrimary,
         ),
     };

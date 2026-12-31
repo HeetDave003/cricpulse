@@ -100,8 +100,8 @@ class HeroScoreboardCard extends StatelessWidget {
                                 fontWeight: FontWeight.w900,
                                 letterSpacing: 0,
                                 color: match.status == MatchStatus.completed
-                                    ? const Color(0xFF1A0F00)
-                                    : CricColors.saffronBright,
+                                    ? CricColors.onPrimary
+                                    : CricColors.emeraldLight,
                               ),
                             ),
                           ),
@@ -127,7 +127,7 @@ class HeroScoreboardCard extends StatelessWidget {
                             visualDensity: VisualDensity.compact,
                             tooltip: 'Edit teams',
                             onPressed: onEditTeams,
-                            icon: const Icon(Icons.edit_rounded, size: 19, color: CricColors.saffronBright),
+                            icon: const Icon(Icons.edit_rounded, size: 19, color: CricColors.emeraldLight),
                           ),
                       ],
                     ),
@@ -157,7 +157,7 @@ class HeroScoreboardCard extends StatelessWidget {
                     ),
                     const Padding(
                       padding: EdgeInsets.symmetric(vertical: 10),
-                      child: Divider(height: 1, color: Color(0x1FFFB800)),
+                      child: Divider(height: 1, color: CricColors.borderNeutral),
                     ),
                     _TeamScoreRow(
                       team: t2,
@@ -402,7 +402,7 @@ class HeroScoreboardCard extends StatelessWidget {
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 14),
                     decoration: BoxDecoration(
-                      color: const Color(0xF208090D),
+                      color: const Color(0xF2090A0C),
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(color: flashColor!, width: 2.8),
                       boxShadow: [
@@ -480,7 +480,7 @@ class _TeamScoreRow extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 8.5,
                           fontWeight: FontWeight.w900,
-                          color: Color(0xFF1A0F00),
+                          color: CricColors.onPrimary,
                           letterSpacing: 0.6,
                         ),
                       ),

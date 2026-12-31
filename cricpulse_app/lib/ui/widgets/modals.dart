@@ -62,7 +62,7 @@ Future<bool> showConfirmDialog(
         FilledButton(
           style: FilledButton.styleFrom(
             backgroundColor: destructive ? CricColors.crimson : CricColors.emerald,
-            foregroundColor: destructive ? Colors.white : const Color(0xFF022C22),
+            foregroundColor: destructive ? Colors.white : CricColors.onPrimary,
           ),
           onPressed: () => Navigator.of(ctx).pop(true),
           child: Text(confirmLabel, style: const TextStyle(fontWeight: FontWeight.w800)),
@@ -478,7 +478,7 @@ class _MatchFormSheetState extends State<_MatchFormSheet> {
               FilledButton(
                 style: FilledButton.styleFrom(
                   backgroundColor: CricColors.emerald,
-                  foregroundColor: const Color(0xFF022C22),
+                  foregroundColor: CricColors.onPrimary,
                   minimumSize: const Size.fromHeight(50),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                 ),
@@ -764,7 +764,7 @@ Future<({String striker, String nonStriker, String bowler})?> showPlayersSheet(
           FilledButton(
             style: FilledButton.styleFrom(
               backgroundColor: CricColors.emerald,
-              foregroundColor: const Color(0xFF022C22),
+              foregroundColor: CricColors.onPrimary,
               minimumSize: const Size.fromHeight(48),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
             ),
@@ -838,7 +838,7 @@ Future<({int deltaRuns, int deltaWickets, int deltaBalls})?> showAdjustSheet(
           FilledButton(
             style: FilledButton.styleFrom(
               backgroundColor: CricColors.emerald,
-              foregroundColor: const Color(0xFF022C22),
+              foregroundColor: CricColors.onPrimary,
               minimumSize: const Size.fromHeight(48),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
             ),
@@ -1006,7 +1006,7 @@ class _TeamFormSheetState extends State<_TeamFormSheet> {
             FilledButton(
               style: FilledButton.styleFrom(
                 backgroundColor: CricColors.emerald,
-                foregroundColor: const Color(0xFF022C22),
+                foregroundColor: CricColors.onPrimary,
                 minimumSize: const Size.fromHeight(48),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
               ),

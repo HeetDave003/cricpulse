@@ -105,7 +105,7 @@ class _ScorerDeckState extends State<ScorerDeck> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.transparent,
                   shadowColor: Colors.transparent,
-                  foregroundColor: const Color(0xFF1A0F00),
+                  foregroundColor: CricColors.onPrimary,
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),
@@ -176,7 +176,7 @@ class _ScorerDeckState extends State<ScorerDeck> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.transparent,
                   shadowColor: Colors.transparent,
-                  foregroundColor: const Color(0xFF1A0F00),
+                  foregroundColor: CricColors.onPrimary,
                   minimumSize: const Size.fromHeight(50),
                 ),
                 onPressed: widget.busy ? null : widget.onStartInnings2,
@@ -226,9 +226,9 @@ class _ScorerDeckState extends State<ScorerDeck> {
                   child: _KeyBtn(
                     label: '4',
                     sub: 'FOUR',
-                    gradient: const [Color(0xFF0E7490), Color(0xFF155E75)],
+                    gradient: const [Color(0xFF0099CC), Color(0xFF006B99)],
                     border: CricColors.sky,
-                    textColor: const Color(0xFFE0F7FA),
+                    textColor: const Color(0xFFE8FBFF),
                     onTap: widget.busy ? null : () {
                       HapticFeedback.mediumImpact();
                       widget.onScoreBall(4, ExtraType.none, 0);
@@ -240,9 +240,9 @@ class _ScorerDeckState extends State<ScorerDeck> {
                   child: _KeyBtn(
                     label: '6',
                     sub: 'SIX',
-                    gradient: const [Color(0xFFFFC42E), Color(0xFFFF8A00)],
-                    border: const Color(0xFFFFE082),
-                    textColor: const Color(0xFF1F0F00),
+                    gradient: const [Color(0xFFB4FF39), Color(0xFF00E676)],
+                    border: const Color(0xFFD9FF8C),
+                    textColor: CricColors.onPrimary,
                     onTap: widget.busy ? null : () {
                       HapticFeedback.heavyImpact();
                       widget.onScoreBall(6, ExtraType.none, 0);
@@ -255,8 +255,8 @@ class _ScorerDeckState extends State<ScorerDeck> {
                   child: _KeyBtn(
                     label: 'WICKET',
                     sub: 'OUT!',
-                    gradient: const [Color(0xFFFF3B5C), Color(0xFFB91C3C)],
-                    border: const Color(0xFFFF8FA3),
+                    gradient: const [Color(0xFFFF334B), Color(0xFFC8102E)],
+                    border: const Color(0xFFFF8596),
                     textColor: Colors.white,
                     smallText: true,
                     onTap: widget.busy ? null : () {
@@ -418,7 +418,7 @@ class _KeyBtn extends StatelessWidget {
                 : const LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [Color(0xFF1A243C), Color(0xFF1A243C)],
+                    colors: [Color(0xFF1F232A), Color(0xFF171A1F)],
                   ),
             border: Border.all(
               color: border ?? Colors.white.withValues(alpha: 0.14),
